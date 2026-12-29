@@ -1,13 +1,18 @@
 import Extras from "@/components/Extras";
+import Hero from "@/components/Hero";
 import { meta } from "@/lib/seo";
 import Link from "next/link";
 import LeadForm from "@/components/LeadForm";
 import { all } from "@/lib/posts";
 export const metadata = meta("Industry resources", "Guides to chlor-alkali, lithium, sulphuric acid, industrial energy and project investment.", "/resources");
 export default function Resources() {
-  return (<><div className="wrap py-12">
-    <h1 className="text-4xl font-semibold">Resources</h1>
-    <div className="my-8 max-w-xl"><p className="mb-3">Get new articles by email.</p><LeadForm compact /></div>
+  return (<><Hero
+    eyebrow="Industry resources"
+    title="Guides to the industries we build"
+    description="Plain-language articles on chlor-alkali, lithium, sulphuric acid, industrial energy and project investment across Southern Africa."
+    actions={[{ label: "Get new articles", href: "#signup", primary: true }, { label: "Explore our projects", href: "/projects" }]}
+  /><div className="wrap py-12">
+    <div id="signup" className="my-8 max-w-xl"><p className="mb-3">Get new articles by email.</p><LeadForm compact /></div>
     {[...new Set(all.map(p => p.category))].map(c => (
       <section key={c} className="mt-10">
         <h2 className="mb-3 text-2xl font-semibold text-teal">{c}</h2>

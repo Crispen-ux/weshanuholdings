@@ -1,15 +1,17 @@
 import Extras from "@/components/Extras";
+import Hero from "@/components/Hero";
 import { meta } from "@/lib/seo";
 import LeadForm from "@/components/LeadForm";
 import ProjectList from "@/components/ProjectList";
 export const metadata = meta("Weshanu Holdings | Chemicals, lithium and energy projects", "South African holding company developing chlor-alkali, lithium, sulphuric acid and energy projects in Southern Africa.", "/");
 export default function Home() {
   return (<>
-    <section className="wrap py-16 md:py-24">
-      <h1 className="max-w-4xl text-4xl font-semibold md:text-6xl">Building Southern Africa’s chemicals, minerals and energy platform</h1>
-      <p className="mt-6 max-w-2xl text-xl">Weshanu Holdings develops and acquires strategic industrial assets across South Africa, Zimbabwe and Namibia.</p>
-      <div className="mt-8 flex flex-wrap items-center gap-5"><a href="#enquire" className="btn">Discuss investment</a><a href="/projects" className="font-semibold underline">View projects</a></div>
-    </section>
+    <Hero
+      eyebrow="Southern African industrial development"
+      title="Building Southern Africa’s chemicals, minerals and energy platform"
+      description="Weshanu Holdings develops and acquires strategic industrial assets across South Africa, Zimbabwe and Namibia."
+      actions={[{ label: "Discuss investment", href: "#enquire", primary: true }, { label: "View projects", href: "/projects" }]}
+    />
     <section id="projects" className="wrap">
       <h2 className="mb-6 text-3xl font-semibold">Projects</h2>
       <ProjectList />

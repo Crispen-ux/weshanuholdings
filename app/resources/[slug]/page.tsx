@@ -1,4 +1,5 @@
 import Extras from "@/components/Extras";
+import Hero from "@/components/Hero";
 import { meta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { marked } from "marked";
@@ -14,8 +15,13 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const post = all.find(p => p.slug === slug && p.ready);
   if (!post) notFound();
-  return (<><article className="wrap max-w-3xl py-12">
-    <h1 className="text-4xl font-semibold">{post.title}</h1>
+  return (<><Hero
+    eyebrow={post.category}
+    title={post.title}
+    description={`${post.summary} An industry guide from Weshanu Holdings.`}
+    actions={[{ label: "All resources", href: "/resources" }]}
+    compact
+  /><article className="wrap max-w-3xl py-12">
     <div className="prose" dangerouslySetInnerHTML={{ __html: marked.parse(body(slug)) as string }} />
     <h2 className="mt-12 mb-4 text-2xl">Talk to us about this</h2><LeadForm />
   </article><Extras k={post.category} schema={false} /></>);

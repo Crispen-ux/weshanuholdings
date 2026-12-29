@@ -8,3 +8,32 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em}
 .btn{background:var(--color-ink);color:#fff;border-radius:6px;padding:.8rem 1.4rem;font-weight:600;display:inline-block}
 .btn:hover{background:var(--color-teal)}
 .prose h2{font-size:1.5rem;margin:2rem 0 .75rem}.prose p,.prose ul{margin:1rem 0;line-height:1.75}.prose ul{list-style:disc;padding-left:1.25rem}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--color-mist) 100%);border-bottom:1px solid rgb(20 34 64 / .1)}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgb(11 115 117 / .08) 1px,transparent 1px),linear-gradient(90deg,rgb(11 115 117 / .08) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 75% 80% at 72% 50%,#000 15%,transparent 80%);animation:hero-drift 24s linear infinite}
+.hero-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(28rem 20rem at 78% 25%,rgb(11 115 117 / .14),transparent 70%),radial-gradient(24rem 18rem at 18% 85%,rgb(169 83 32 / .10),transparent 70%);animation:hero-glow 12s ease-in-out infinite alternate}
+.hero-anim{opacity:0;animation:hero-rise .75s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-teal)}
+.hero-stat{font-family:var(--font-display);font-size:clamp(2.5rem,5vw,3.5rem);font-weight:600;line-height:1.1;color:var(--color-teal);margin-top:.75rem}
+.hero-title{font-family:var(--font-display);font-size:clamp(2.25rem,4.6vw,3.6rem);font-weight:600;line-height:1.1;letter-spacing:-.03em;color:var(--color-ink)}
+.hero-compact .hero-title{font-size:clamp(1.9rem,3.6vw,2.75rem)}
+.hero-desc{font-size:1.125rem;line-height:1.7;color:#35445e;max-width:42rem}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem}
+.hero-visual{display:flex;flex-direction:column;align-items:center;gap:.75rem}
+.hero-compact .hero-visual{display:none}
+.hero-svg{width:100%;max-width:21rem;height:auto}
+.hero-ring{fill:none;stroke:var(--color-ink);stroke-opacity:.16;stroke-width:1;stroke-dasharray:4 7;transform-origin:180px 130px;animation:hero-spin 40s linear infinite}
+.hero-ring-2{stroke:var(--color-teal);stroke-opacity:.2;animation-direction:reverse;animation-duration:28s}
+.hero-flow path{fill:none;stroke:var(--color-teal);stroke-width:1.5;stroke-dasharray:5 9;stroke-opacity:.6;animation:hero-flow 8s linear infinite}
+.hero-node{transform-box:fill-box;transform-origin:center;animation:hero-pulse 3.6s ease-in-out infinite}
+.hero-node-2{animation-delay:1.2s}
+.hero-node-3{animation-delay:2.4s}
+.hero-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+.hero-tags span{border:1px solid rgb(20 34 64 / .12);background:rgb(255 255 255 / .75);border-radius:999px;padding:.25rem .75rem;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-ink)}
+@keyframes hero-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes hero-drift{to{background-position:40px 40px}}
+@keyframes hero-glow{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2%,1%,0) scale(1.06)}}
+@keyframes hero-flow{to{stroke-dashoffset:-56}}
+@keyframes hero-spin{to{transform:rotate(360deg)}}
+@keyframes hero-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.hero-grid,.hero-glow,.hero-flow path,.hero-ring,.hero-node{animation:none}.hero-anim{animation:none;opacity:1;transform:none}}

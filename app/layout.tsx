@@ -53,7 +53,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <p>This website is for information only. It is not an offer to sell securities or a guarantee of returns or financing. <Link className="underline" href="/privacy">Privacy</Link></p>
             <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
               <p>© {new Date().getFullYear()} Weshanu Holdings (Pty) Ltd. All rights reserved.</p>
-              <p>Powered by Cretek Group</p>
+              <p>Powered by <a className="underline hover:text-teal" href="https://cretekgroup.co.za" target="_blank" rel="noopener noreferrer">Cretek Group</a></p>
             </div>
           </div>
         </footer>
